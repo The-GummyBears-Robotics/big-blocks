@@ -247,6 +247,7 @@ One question to settle with NVDA: the main area is both named by the page's live
 | 2.5 | 2026-12-16 | Voice commands. Music blocks: play note and play song. |
 | 2.6 | 2026-12-18 | Says which part of the page keyboard focus has landed in. Skip link jumps into the main area. |
 | 2.7 | 2026-12-18 | Picture-only buttons for read, connect, talk, help and setup. A click on empty space says which part of the page it is. Views drawn as tabs. |
+| Docs | 2026-12-18 | Added this guide and `CLAUDE.md`. README brought up to date with 2.7. |
 
 ## 13. Ideas and open work
 
@@ -254,7 +255,6 @@ One question to settle with NVDA: the main area is both named by the page's live
 
 - Parts-sorting and build-instruction views, so a child can also find parts and build the robot with spoken steps. These need real content first: which robot, a parts list with quantities, the build steps, and whether parts are described by feel.
 - Testing with NVDA and with children, then fixing what that shows.
-- Bring the README up to date with 2.7 (it still names the buttons by their old words).
 - A small Node test suite.
 - A licence for the code.
 
