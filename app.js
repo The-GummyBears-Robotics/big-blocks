@@ -1,4 +1,4 @@
-// version: 2.5 (2026-12-16) voice commands (hold to talk) and music blocks
+// version: 2.7 (2026-12-18) icon buttons; a click on an empty part of the page says which part it is
 // Big Blocks - page logic: three views (list, blocks, drive), speech, sounds, run/stop.
 (function () {
   const $ = (id) => document.getElementById(id);
@@ -32,7 +32,7 @@
     caption.textContent = text;
     if (opts.live !== false) {
       liveTick ^= 1; // a changing invisible character makes repeats get announced
-      live.textContent = text + (liveTick ? ' ' : '');
+      live.textContent = (opts.liveText || text) + (liveTick ? ' ' : '');
     }
     if (cfg.voice && !micOn) voice.speak(text, opts.interrupt !== false); // never talk into the open microphone
   }
@@ -580,8 +580,70 @@
       hoverSay('button', b ? b.dataset.say : null); // after the pointer rests
       return;
     }
-    if (b) say(b.dataset.say, { live: false }); // keyboard focus: say it at once
+    // Keyboard focus. First say which part of the page was just entered
+    // ("Main area. List view."), then the thing that has focus.
+    const where = landing(ev.target);
+    const row = ev.target.closest ? ev.target.closest('#lv-rows [role=option]') : null;
+    let what = b ? b.dataset.say : row ? row.getAttribute('aria-label') : '';
+    if (where && ev.target === mainEl && view === 'blocks') {
+      what = 'The blocks here are used with the mouse. For the keyboard, choose List view.';
+    }
+    // A screen reader reads the focused thing itself, so the live region
+    // only gets the part it would not say: where the child has landed.
+    if (where) say(`${where} ${what}`.trim(), { liveText: where });
+    else if (b) say(b.dataset.say, { live: false });
   };
+
+  // Which part of the page keyboard focus has just moved into, or '' if it
+  // stayed in the same part or the move was made with the mouse.
+  const mainEl = $('main');
+  const REGION_SAY = { bar: 'Main controls.', views: 'Views.' };
+  let lastRegion = null;
+  let lastPointer = 0;
+  document.addEventListener('pointerdown', () => { lastPointer = Date.now(); }, true);
+  function landing(target) {
+    const region = target.closest ? target.closest('#bar, #views, #main') : null;
+    if (region === lastRegion) return '';
+    lastRegion = region;
+    if (!region || Date.now() - lastPointer < 600) return '';
+    if (region !== mainEl) return REGION_SAY[region.id] || '';
+    return `Main area. ${{ list: 'List view.', blocks: 'Block view.', drive: 'Drive view.' }[view]}`;
+  }
+
+  // The skip link jumps straight into the main area.
+  function focusMain() {
+    if (view === 'list') renderList(true);
+    else if (view === 'drive') $('dv-pad').querySelector('button').focus();
+    else mainEl.focus();
+  }
+  $('skip').addEventListener('click', (ev) => { ev.preventDefault(); focusMain(); });
+  // A click on an empty part of the page (not on a button or a block) says
+  // which part it is, so a child exploring with the mouse knows where they are.
+  function areaName(t) {
+    if (!t || !t.closest || t.closest('dialog, button, a, input, select, [role=option]')) return '';
+    if (t.closest('#bar')) return 'Main controls. Run, stop, read, connect and talk are here.';
+    if (t.closest('#views')) return 'Views. Choose list view, block view or drive view.';
+    if (!t.closest('#main')) return '';
+    if (view === 'drive') return 'Main area. Drive view. Press a button to move the robot.';
+    if (view === 'list') {
+      const col = t.closest('.col');
+      if (col && col.contains($('lv-add'))) return 'Add a block. Press a block to add it to your program.';
+      return 'Main area. My program.';
+    }
+    if (blockFromElement(t)) return '';
+    if (t.closest('.blocklyFlyout')) return 'Block shelf. Press a block to add it to your program.';
+    return 'Main area. Your program is here. Drag blocks to move them.';
+  }
+  let areaPress = null;
+  document.addEventListener('pointerdown', (ev) => {
+    const text = areaName(ev.target);
+    areaPress = text ? { text, x: ev.clientX, y: ev.clientY } : null;
+  }, true);
+  document.addEventListener('pointerup', (ev) => {
+    const p = areaPress;
+    areaPress = null;
+    if (p && Math.hypot(ev.clientX - p.x, ev.clientY - p.y) < 8) say(p.text, { live: false });
+  }, true);
   document.addEventListener('pointerover', sayButton);
   document.addEventListener('focusin', sayButton);
 
@@ -598,7 +660,6 @@
   let driveWait = null;    // { resolve, reject } while waiting for the drive program to start
 
   function showConnected() {
-    btnConnect.textContent = Hub.connected ? 'HUB OK' : 'CONNECT';
     btnConnect.classList.toggle('on', Hub.connected);
     const text = Hub.connected ? 'Hub is connected. Press to disconnect.' : 'Connect to the hub.';
     btnConnect.dataset.say = text;

@@ -1,4 +1,4 @@
-/* version: 2.4 (2026-12-16) */
+/* version: 2.7 (2026-12-18) icon buttons */
 @font-face {
   font-family: "Atkinson Hyperlegible"; font-weight: 400; font-display: swap;
   src: url("vendor/fonts/atkinson-hyperlegible-latin-400-normal.woff2") format("woff2");
@@ -27,7 +27,9 @@ body {
   display: flex; flex-wrap: wrap; gap: 12px; align-items: stretch;
   padding: 12px; background: #000;
 }
-#views { padding-top: 0; }
+/* The three views are tabs: they sit on a yellow line that runs along the
+   top of the view area, and the chosen tab is yellow and joins that line. */
+#views { padding: 4px 12px 0; gap: 8px; align-items: flex-end; border-bottom: 8px solid #ffd400; }
 #bar .gap { flex: 1; }
 
 button {
@@ -37,6 +39,12 @@ button {
   border: 5px solid #fff; border-radius: 14px; cursor: pointer;
 }
 button.small { font-size: 26px; padding: 0 18px; }
+/* Picture-only buttons (read, connect, talk, help, setup). Their names are
+   still spoken and still given to screen readers through aria-label. */
+button.icon { padding: 0 16px; min-width: 96px; display: inline-flex; align-items: center; justify-content: center; }
+button.icon svg { width: 64px; height: 64px; display: block; pointer-events: none; }
+#btn-connect .ic-on, #btn-connect.on .ic-off { display: none; }
+#btn-connect.on .ic-on { display: block; }
 button.go { background: #0a7a2a; color: #fff; font-size: 40px; }
 button.stop { background: #b00020; color: #fff; }
 button.on { background: #ffd400; color: #000; }
@@ -45,8 +53,13 @@ button:focus-visible, select:focus-visible, input:focus-visible, [role=option]:f
 }
 button:active { transform: scale(0.97); }
 
-#views button { font-size: 26px; min-height: 64px; background: #000; color: #fff; }
-#views button[aria-pressed=true] { background: #ffd400; color: #000; border-color: #ffd400; }
+#views button {
+  font-size: 28px; min-height: 66px; padding: 0 30px;
+  background: #222; color: #fff;
+  border: 4px solid #fff; border-bottom: 0; border-radius: 18px 18px 0 0;
+}
+#views button[aria-pressed=true] { background: #ffd400; color: #000; border-color: #ffd400; min-height: 78px; font-weight: 700; }
+#views button:active { transform: none; }
 
 #warn {
   padding: 16px; font-size: 28px; background: #ffd400; color: #000;

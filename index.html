@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- version: 2 (2026-12-16) list view, drive view, help, live region, Atkinson Hyperlegible -->
+<!-- version: 2.7 (2026-12-18) icon buttons, view tabs; v2 (2026-12-16) list view, drive view, help, live region, Atkinson Hyperlegible -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<a class="skip" href="#views">Skip to the views</a>
+<a class="skip" id="skip" href="#main">Skip to the main area</a>
 <h1 class="sr">Big Blocks robot coding</h1>
 <p class="sr">Build a program for your robot from a few blocks, then press Run.
 There are three views. List view works with a screen reader and the keyboard.
@@ -18,16 +18,18 @@ Press the Help button for keyboard help.</p>
 <div id="bar" role="group" aria-label="Main controls">
   <button id="btn-run" class="go" data-say="Run. Sends your program to the robot."><span aria-hidden="true">&#9654; </span>RUN</button>
   <button id="btn-stop" class="stop" data-say="Stop the robot."><span aria-hidden="true">&#9632; </span>STOP</button>
-  <button id="btn-read" aria-label="Read my program" data-say="Read my program out loud.">READ</button>
-  <button id="btn-connect" aria-label="Connect to the hub" data-say="Connect to the hub.">CONNECT</button>
-  <button id="btn-talk" aria-label="Talk. Hold to say a command." data-say="Talk. Hold this button, or hold the T key, say a command, then let go."><span aria-hidden="true">&#127908; </span>TALK</button>
+  <button id="btn-read" aria-label="Read my program" class="icon" data-say="Read my program out loud."><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M12 6.5C10 5 7 4.3 2.5 4.3v13.4c4.5 0 7.500 .7 9.5 2.300 2-1.600 5-2.300 9.5-2.300V4.300C17 4.300 14 5 12 6.500z"/><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M12 6.5V20"/></svg></button>
+  <button id="btn-connect" aria-label="Connect to the hub" class="icon" data-say="Connect to the hub."><svg class="ic-off" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M1.200 12h3"/><rect x="4.200" y="6.500" width="4.600" height="11" rx="1.200" fill="currentColor"/><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M13.200 9.300h3M13.200 14.700h3"/><rect x="16.200" y="6.500" width="4.200" height="11" rx="1.200" fill="currentColor"/><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M20.400 12h2.400"/></svg><svg class="ic-on" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M1.200 12h4"/><rect x="5.200" y="6.500" width="6" height="11" rx="1.200" fill="currentColor"/><rect x="12.800" y="6.500" width="6" height="11" rx="1.200" fill="currentColor"/><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M11 9.300h2M11 14.700h2M18.800 12h4"/></svg></button>
+  <button id="btn-talk" class="icon" aria-label="Talk. Hold to say a command." data-say="Talk. Hold this button, or hold the T key, say a command, then let go."><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="8.5" y="1.8" width="7" height="12.5" rx="3.5" fill="currentColor"/><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M4.800 11a7.200 7.200 0 0 0 14.400 0M12 18.200v4M7.800 22.200h8.400"/></svg></button>
   <span class="gap"></span>
   <button id="btn-bigger" class="small" aria-label="Bigger" data-say="Make everything bigger.">A+</button>
   <button id="btn-smaller" class="small" aria-label="Smaller" data-say="Make everything smaller.">A&minus;</button>
   <button id="btn-voice" class="small" data-say="Voice on or off.">VOICE ON</button>
-  <button id="btn-help" class="small" data-say="Help and keyboard keys.">HELP</button>
-  <button id="btn-settings" class="small" aria-label="Setup, for grown-ups" data-say="Setup, for grown-ups.">SETUP</button>
+  <button id="btn-help" class="icon" aria-label="Help" data-say="Help and keyboard keys."><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" d="M7.200 8.200a4.800 4.800 0 1 1 7.300 4.100c-1.600 1-2.500 1.900-2.500 3.700"/><circle cx="12" cy="20.600" r="2" fill="currentColor"/></svg></button>
+  <button id="btn-settings" class="icon" aria-label="Setup, for grown-ups" data-say="Setup, for grown-ups."><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M19.39 10.23 L22.41 10.60 L22.41 13.40 L19.39 13.77 L18.48 15.97 L20.35 18.37 L18.37 20.35 L15.97 18.48 L13.77 19.39 L13.40 22.41 L10.60 22.41 L10.23 19.39 L8.03 18.48 L5.63 20.35 L3.65 18.37 L5.52 15.97 L4.61 13.77 L1.59 13.40 L1.59 10.60 L4.61 10.23 L5.52 8.03 L3.65 5.63 L5.63 3.65 L8.03 5.52 L10.23 4.61 L10.60 1.59 L13.40 1.59 L13.77 4.61 L15.97 5.52 L18.37 3.65 L20.35 5.63 L18.48 8.03Z M12 8.200a3.800 3.800 0 1 0 0 7.600a3.800 3.800 0 1 0 0-7.600Z"/></svg></button>
 </div>
+
+<div id="warn" hidden></div>
 
 <nav id="views" aria-label="Views" tabindex="-1">
   <button data-view="list" aria-pressed="false" data-say="List view. Best with a screen reader or keyboard.">LIST VIEW</button>
@@ -35,9 +37,7 @@ Press the Help button for keyboard help.</p>
   <button data-view="drive" aria-pressed="false" data-say="Drive view. Move the robot right away.">DRIVE VIEW</button>
 </nav>
 
-<div id="warn" hidden></div>
-
-<main id="main">
+<main id="main" tabindex="-1" aria-label="Main area">
   <div id="blockly" class="view" aria-label="Block view"></div>
 
   <section id="listview" class="view" aria-labelledby="lv-title">
@@ -89,6 +89,7 @@ Press the Help button for keyboard help.</p>
   <h3>Keys everywhere</h3>
   <ul>
     <li>Tab moves to the next button or group. Shift and Tab moves back.</li>
+    <li>The page has three parts: main controls, views, and the main area. When you move into a part, it says its name.</li>
     <li>Enter or Space presses a button.</li>
     <li>Keys 1 to 9 add a block: 1 drive forward, 2 drive backward, 3 turn left, 4 turn right, 5 wait, 6 beep, 7 repeat, 8 play note, 9 play song.</li>
     <li>Hold the T key to talk.</li>
@@ -106,7 +107,7 @@ Press the Help button for keyboard help.</p>
     Choose the repeat line and add a block to put it inside.
     Choose End of repeat and add a block to put it after.</p>
   <h3>Voice commands</h3>
-  <p>Hold the TALK button, or hold the T key. Say a command. Let go.
+  <p>Hold the microphone button, or hold the T key. Say a command. Let go.
     You can say several in one go by saying "then" between them.</p>
   <ul>
     <li><b>Move:</b> forward 20. Back 10. Left 90. Right 90. Turn around.</li>
@@ -116,7 +117,7 @@ Press the Help button for keyboard help.</p>
     <li><b>Robot:</b> run. Stop. Read. Help.</li>
   </ul>
   <p>The browser turns your speech into words. On most computers it sends the sound
-    to the browser maker's speech service to do that. The microphone is only on while you hold TALK.</p>
+    to the browser maker's speech service to do that. The microphone is only on while you hold the microphone button.</p>
   <h3>Screen readers</h3>
   <p>Everything that happens is announced to your screen reader.
     If you hear two voices, press the VOICE button to turn the page voice off.</p>
